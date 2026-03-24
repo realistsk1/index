@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greenfield Local Hub — Project Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep:    #0f2318;
+    --mid:     #1a3a2a;
+    --bright:  #2d6a4f;
+    --accent:  #52b788;
+    --light:   #74c69d;
+    --pale:    #d8f3dc;
+    --tint:    #f0faf3;
+    --cream:   #faf9f6;
+    --text:    #1c2e24;
+    --muted:   #5a7262;
+    --border:  #c8dfd0;
+    --warn:    #e9c46a;
+    --danger:  #e76f51;
+    --mono:    'DM Mono', monospace;
+    --serif:   'Playfair Display', Georgia, serif;
+    --sans:    'Instrument Sans', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(82,183,136,.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 90% 80%, rgba(45,106,79,.2) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(116,198,157,.05) 0%, transparent 70%);
+  }
+
+  /* Decorative grid lines */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(82,183,136,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(82,183,136,.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 60px;
+    border-bottom: 1px solid rgba(82,183,136,.12);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-family: var(--serif);
+    font-size: 18px;
+    text-decoration: none;
+  }
+
+  .nav-logo-leaf {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--accent), var(--light));
+    border-radius: 50% 50% 50% 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,.6);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 6px;
+    transition: all .2s;
+    letter-spacing: .02em;
+  }
+
+  .nav-links a:hover { color: white; background: rgba(255,255,255,.08); }
+
+  .nav-badge {
+    background: linear-gradient(135deg, var(--accent), var(--light));
+    color: var(--deep);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-family: var(--mono);
+    letter-spacing: .04em;
+  }
+
+  /* ── HERO CONTENT ── */
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    gap: 32px;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(82,183,136,.3);
+    padding: 6px 16px;
+    border-radius: 20px;
+    background: rgba(82,183,136,.06);
+    animation: fadeUp .8s ease both;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(48px, 8vw, 96px);
+    color: white;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    max-width: 900px;
+    animation: fadeUp .8s .1s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--light);
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+    color: rgba(255,255,255,.55);
+    max-width: 560px;
+    line-height: 1.75;
+    animation: fadeUp .8s .2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp .8s .3s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--light));
+    color: var(--deep);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all .2s;
+    letter-spacing: .01em;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(82,183,136,.35); }
+
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,.8);
+    border: 1px solid rgba(255,255,255,.2);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all .2s;
+  }
+
+  .btn-outline:hover { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.4); }
+
+  /* ── HERO STATS ── */
+  .hero-stats {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 32px 60px;
+    border-top: 1px solid rgba(82,183,136,.1);
+    animation: fadeUp .8s .4s ease both;
+  }
+
+  .stat {
+    text-align: center;
+    padding: 20px 48px;
+    border-right: 1px solid rgba(82,183,136,.1);
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    color: white;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,.4);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-family: var(--mono);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 52px);
+    color: var(--deep);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    margin-bottom: 20px;
+  }
+
+  .section-body {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+
+  /* ── DIVIDER ── */
+  .full-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  /* ── FEATURE CARDS ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .feature-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: all .25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
+  }
+
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,58,42,.1); }
+  .feature-card:hover::before { transform: scaleX(1); }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--tint);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .feature-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--deep);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .feature-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* ── FILE TREE ── */
+  .structure-section {
+    background: var(--mid);
+    padding: 100px 0;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+  }
+
+  .structure-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .structure-section .section-title { color: white; }
+  .structure-section .section-body { color: rgba(255,255,255,.55); }
+  .structure-section .section-label { color: var(--light); }
+
+  .file-tree {
+    background: #0a1f15;
+    border: 1px solid rgba(82,183,136,.15);
+    border-radius: 16px;
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+
+  .file-tree-header {
+    background: rgba(82,183,136,.08);
+    border-bottom: 1px solid rgba(82,183,136,.12);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,.4);
+    font-size: 12px;
+  }
+
+  .file-tree-header .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .dot-red { background: #e76f51; }
+  .dot-yellow { background: #e9c46a; }
+  .dot-green { background: #52b788; }
+
+  .file-tree-body {
+    padding: 20px;
+    line-height: 2;
+  }
+
+  .tree-dir { color: #79c0ff; }
+  .tree-important { color: #f0883e; font-weight: 500; }
+  .tree-file { color: #c9d1d9; }
+  .tree-comment { color: #484f58; }
+  .tree-indent { padding-left: 16px; }
+  .tree-indent2 { padding-left: 32px; }
+
+  /* ── SECURITY SECTION ── */
+  .security-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .security-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: all .2s;
+  }
+
+  .security-card:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(82,183,136,.1); }
+
+  .security-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    background: var(--tint);
+    border: 1px solid var(--border);
+  }
+
+  .security-title { font-weight: 600; font-size: 14px; color: var(--deep); margin-bottom: 4px; }
+  .security-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ── LOYALTY TABLE ── */
+  .loyalty-tiers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .tier-card {
+    border-radius: 14px;
+    padding: 28px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tier-none { background: var(--tint); border: 1px solid var(--border); }
+  .tier-bronze { background: linear-gradient(135deg, #fff8f0, #fdf0dc); border: 1px solid #f5c99a; }
+  .tier-silver { background: linear-gradient(135deg, #f5f5f5, #e8e8e8); border: 1px solid #ccc; }
+  .tier-gold { background: linear-gradient(135deg, #fffbea, #fff3cd); border: 1px solid #f0cc6a; }
+
+  .tier-emoji { font-size: 36px; display: block; margin-bottom: 12px; }
+  .tier-name { font-family: var(--serif); font-size: 20px; color: var(--deep); margin-bottom: 6px; }
+  .tier-spend { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .tier-discount {
+    font-size: 28px;
+    font-weight: 700;
+    font-family: var(--serif);
+    color: var(--bright);
+  }
+  .tier-discount.big { color: #856404; }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: #0d1117;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 32px;
+    border: 1px solid #30363d;
+  }
+
+  .code-header {
+    background: #161b22;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #30363d;
+  }
+
+  .code-lang {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+
+  .code-copy {
+    background: none;
+    border: 1px solid #30363d;
+    color: #8b949e;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    font-family: var(--mono);
+    transition: all .2s;
+  }
+
+  .code-copy:hover { background: #21262d; color: #c9d1d9; }
+  .code-copy.copied { color: var(--accent); border-color: var(--accent); }
+
+  pre {
+    padding: 20px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.9;
+    color: #c9d1d9;
+  }
+
+  .kw { color: #ff7b72; }
+  .str { color: #a5d6a7; }
+  .cmt { color: #6a737d; font-style: italic; }
+  .fn { color: #d2a8ff; }
+  .var { color: #79c0ff; }
+  .num { color: #79c0ff; }
+
+  /* ── SETUP STEPS ── */
+  .steps {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 40px;
+    bottom: 40px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .step {
+    display: flex;
+    gap: 24px;
+    padding: 24px 0;
+    position: relative;
+  }
+
+  .step-num {
+    width: 40px;
+    height: 40px;
+    background: var(--deep);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    border: 3px solid var(--cream);
+  }
+
+  .step-content h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--deep);
+    margin-bottom: 6px;
+    margin-top: 6px;
+  }
+
+  .step-content p { font-size: 14px; color: var(--muted); line-height: 1.75; }
+
+  .step-content code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--tint);
+    color: var(--bright);
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── SCHEMA TABLE ── */
+  .schema-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 32px;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(26,58,42,.06);
+  }
+
+  .schema-table thead tr { background: var(--deep); color: white; }
+
+  .schema-table th {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-weight: 600;
+  }
+
+  .schema-table tbody tr:nth-child(even) { background: var(--tint); }
+  .schema-table tbody tr:hover { background: var(--pale); }
+  .schema-table td { padding: 12px 20px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .schema-table td:first-child { font-family: var(--mono); font-size: 12px; color: var(--bright); white-space: nowrap; font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    color: rgba(255,255,255,.5);
+    padding: 64px 60px 40px;
+    margin-top: 0;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+
+  .footer-brand strong {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: white;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .footer-brand p { font-size: 13px; line-height: 1.7; max-width: 260px; }
+
+  .footer-col h3 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--light);
+    font-family: var(--mono);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col li { padding: 4px 0; }
+  .footer-col a { color: rgba(255,255,255,.5); text-decoration: none; font-size: 14px; transition: color .2s; }
+  .footer-col a:hover { color: white; }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 32px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .tech-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tech-badge {
+    background: rgba(82,183,136,.1);
+    border: 1px solid rgba(82,183,136,.2);
+    color: var(--light);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: .04em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── IMPORTANT NOTICE BANNER ── */
+  .notice-banner {
+    background: linear-gradient(135deg, #fff3cd, #fdf0dc);
+    border: 1px solid #f0cc6a;
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 40px;
+  }
+
+  .notice-banner-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .notice-banner-title { font-weight: 600; color: #856404; font-size: 15px; margin-bottom: 4px; }
+  .notice-banner-body { font-size: 14px; color: #6b4f00; line-height: 1.65; }
+  .notice-banner-body a { color: var(--bright); font-weight: 500; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav .nav-links { display: none; }
+    .hero-stats { flex-wrap: wrap; padding: 24px; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(82,183,136,.1); padding: 16px 32px; }
+    section { padding: 60px 24px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .structure-inner { grid-template-columns: 1fr; padding: 0 24px; }
+    .security-grid { grid-template-columns: 1fr; }
+    .loyalty-tiers { grid-template-columns: repeat(2, 1fr); }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    footer { padding: 48px 24px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-leaf">🌿</div>
+      Greenfield Local Hub
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#structure">Structure</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#loyalty">Loyalty</a></li>
+      <li><a href="#setup">Setup</a></li>
+      <li><a href="#schema">Database</a></li>
+    </ul>
+    <span class="nav-badge">T Level — Distinction</span>
+  </nav>
+
+  <div class="hero-content">
+    <span class="hero-eyebrow">Full-Stack PHP · MySQL · No Dependencies</span>
+    <h1 class="hero-title">A community<br><em>co-operative</em><br>platform</h1>
+    <p class="hero-subtitle">Direct-to-community food hub connecting local farms and producers with members. Loyalty scheme, batch traceability, full admin panel.</p>
+    <div class="hero-actions">
+      <a href="https://github.com/YOUR_USERNAME/greenfield-local-hub" class="btn-primary" id="github-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        View on GitHub
+      </a>
+      <a href="#setup" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Quick Setup
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">42</div>
+      <div class="stat-label">PHP Files</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">11</div>
+      <div class="stat-label">DB Tables</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">9</div>
+      <div class="stat-label">Admin Pages</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">20%</div>
+      <div class="stat-label">Max Discount</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">AA</div>
+      <div class="stat-label">WCAG 2.1</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ NOTICE ═══════════════ -->
+<section style="padding-bottom: 0;" class="reveal">
+  <div class="notice-banner">
+    <div class="notice-banner-icon">⚠️</div>
+    <div>
+      <div class="notice-banner-title">GitHub Pages cannot run PHP</div>
+      <div class="notice-banner-body">
+        This page is a <strong>project showcase</strong>. To run the actual application, you need
+        <a href="https://www.apachefriends.org" target="_blank">XAMPP</a> locally (Apache + MySQL).
+        Clone the repo, copy it into <code style="font-family:monospace;background:#fff3cd;padding:1px 6px;border-radius:3px;font-size:12px;">htdocs/greenfield/</code>,
+        visit <code style="font-family:monospace;background:#fff3cd;padding:1px 6px;border-radius:3px;font-size:12px;">localhost/greenfield/setup.php</code> and you're live.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- ═══════════════ FEATURES ═══════════════ -->
+<section id="features">
+  <span class="section-label reveal">Platform Features</span>
+  <h2 class="section-title reveal">Everything a community<br>co-op needs</h2>
+  <p class="section-body reveal">Built from scratch in PHP 8 and MySQL with zero external dependencies. Every feature is production-grade — CSRF protection, bcrypt passwords, prepared statements throughout.</p>
+
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">🛒</div>
+      <div class="feature-title">Shop & Live Basket</div>
+      <div class="feature-desc">Category filter tabs and live JS search with no page reload. Basket stored in session. Stock checked on every add. Quantity +/− controls. Out-of-stock protection.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🏅</div>
+      <div class="feature-title">Loyalty Scheme</div>
+      <div class="feature-desc">Progressive tiers: Bronze £25 (5%), Silver £75 (10%), Gold £150 (20%). Discount calculated server-side only — never sent from browser. Rate always fetched fresh from DB.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">📦</div>
+      <div class="feature-title">Atomic Orders</div>
+      <div class="feature-desc">MySQL transactions wrap every order: inserts order row, order items, decrements stock and batch quantities. If anything fails, everything rolls back cleanly.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🗂</div>
+      <div class="feature-title">Batch Traceability</div>
+      <div class="feature-desc">Every product links to a batch, every batch to a producer. Enter any order ID in the admin panel to trace back to farm, received date, and expiry. Meets Food Safety Act 1990.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">📊</div>
+      <div class="feature-title">Admin Panel</div>
+      <div class="feature-desc">9 admin pages: overview stats, product CRUD with batch linking, order management, user loyalty controls, event booking management, noticeboard moderation.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🪲</div>
+      <div class="feature-title">Debug Log Viewer</div>
+      <div class="feature-desc">Every SQL query, login attempt, basket action and order step is logged. Colour-coded browser viewer with level filters, full-text search, and one-click clear.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">📅</div>
+      <div class="feature-title">Events & Noticeboard</div>
+      <div class="feature-desc">Event bookings with capacity limits and double-booking prevention via a UNIQUE constraint. Community noticeboard posts held pending until admin approval.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">GDPR Ready</div>
+      <div class="feature-desc">Register form with explicit consent checkbox. Privacy policy page. Right to erasure via admin user deactivation. Data dictionary with full column-level documentation.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">♿</div>
+      <div class="feature-title">WCAG 2.1 AA</div>
+      <div class="feature-desc">Skip link, landmark regions, aria-live flash container, role="alert" errors, aria-expanded dropdowns, role="progressbar" loyalty bar, 4.5:1 contrast ratios throughout.</div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- ═══════════════ FILE STRUCTURE ═══════════════ -->
+<div class="structure-section" id="structure">
+  <div class="structure-inner">
+    <div>
+      <span class="section-label reveal" style="color:var(--light)">Project Layout</span>
+      <h2 class="section-title reveal">Clean, logical<br>file structure</h2>
+      <p class="section-body reveal">All core logic lives in <code style="font-family:monospace;background:rgba(82,183,136,.12);color:var(--light);padding:2px 8px;border-radius:4px;font-size:13px;">includes/</code> — reusable across every page. Admin pages are gated behind <code style="font-family:monospace;background:rgba(82,183,136,.12);color:var(--light);padding:2px 8px;border-radius:4px;font-size:13px;">require_admin()</code> on every load, not just at login.</p>
+      <div style="margin-top:32px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;gap:12px;align-items:center;">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;"></div>
+          <span style="font-size:14px;color:rgba(255,255,255,.6);">No build tools — open any file and read it</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;"></div>
+          <span style="font-size:14px;color:rgba(255,255,255,.6);">No npm, no Composer, no external APIs</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;"></div>
+          <span style="font-size:14px;color:rgba(255,255,255,.6);">Works offline on any XAMPP PHP 7.4+</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;"></div>
+          <span style="font-size:14px;color:rgba(255,255,255,.6);">Single CSS file, single JS file</span>
+        </div>
+      </div>
+    </div>
+    <div class="file-tree reveal">
+      <div class="file-tree-header">
+        <div class="dot dot-red"></div>
+        <div class="dot dot-yellow"></div>
+        <div class="dot dot-green"></div>
+        <span style="margin-left:8px;">greenfield/</span>
+      </div>
+      <div class="file-tree-body">
+        <div><span class="tree-important">index.php</span> <span class="tree-comment">← Homepage</span></div>
+        <div><span class="tree-important">setup.php</span> <span class="tree-comment">← One-click DB — DELETE AFTER</span></div>
+        <div><span class="tree-file">setup.sql</span> <span class="tree-comment">← Schema + seed data</span></div>
+        <div class="tree-indent">
+          <div><span class="tree-dir">includes/</span></div>
+          <div class="tree-indent">
+            <div><span class="tree-important">db.php</span> <span class="tree-comment">← PDO + debug_log()</span></div>
+            <div><span class="tree-important">auth.php</span> <span class="tree-comment">← Session, CSRF, login</span></div>
+            <div><span class="tree-important">basket.php</span> <span class="tree-comment">← Session basket engine</span></div>
+            <div><span class="tree-important">loyalty.php</span> <span class="tree-comment">← Tier calculation</span></div>
+            <div><span class="tree-important">functions.php</span> <span class="tree-comment">← Business logic</span></div>
+            <div><span class="tree-file">header.php</span></div>
+            <div><span class="tree-file">footer.php</span></div>
+          </div>
+          <div><span class="tree-dir">pages/</span> <span class="tree-comment">← 13 public pages</span></div>
+          <div><span class="tree-dir">admin/</span> <span class="tree-comment">← 9 admin pages</span></div>
+          <div><span class="tree-dir">assets/</span></div>
+          <div class="tree-indent">
+            <div><span class="tree-file">css/main.css</span> <span class="tree-comment">← WCAG AA</span></div>
+            <div><span class="tree-file">js/main.js</span> <span class="tree-comment">← Vanilla JS only</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SECURITY ═══════════════ -->
+<section id="security">
+  <span class="section-label reveal">Security Architecture</span>
+  <h2 class="section-title reveal">CIA framework,<br>defence in depth</h2>
+  <p class="section-body reveal">Confidentiality, Integrity and Availability controls built into every layer — not bolted on afterwards. Satisfies the Computer Misuse Act assessment criteria.</p>
+
+  <div class="security-grid">
+    <div class="security-card reveal">
+      <div class="security-icon">🔑</div>
+      <div>
+        <div class="security-title">bcrypt Password Hashing</div>
+        <div class="security-desc">cost=12 means ~300ms per attempt. 5-failed-attempt lockout for 15 minutes. Stored in <code>users.password_hash</code> — never plaintext, never MD5.</div>
+      </div>
+    </div>
+    <div class="security-card reveal">
+      <div class="security-icon">💉</div>
+      <div>
+        <div class="security-title">PDO Prepared Statements</div>
+        <div class="security-desc">Every single query uses <code>?</code> placeholders. User input is never concatenated into SQL. <code>' OR 1=1 --</code> becomes literal data, not executable code.</div>
+      </div>
+    </div>
+    <div class="security-card reveal">
+      <div class="security-icon">🛡</div>
+      <div>
+        <div class="security-title">CSRF Tokens</div>
+        <div class="security-desc">32-character random token in every state-changing form. Verified with <code>hash_equals()</code> to prevent timing attacks. Token regenerated each session.</div>
+      </div>
+    </div>
+    <div class="security-card reveal">
+      <div class="security-icon">🚫</div>
+      <div>
+        <div class="security-title">XSS Prevention</div>
+        <div class="security-desc"><code>htmlspecialchars()</code> wraps all output. <code>&lt;script&gt;</code> tags display as visible text — never executed. ENT_QUOTES + UTF-8 encoding throughout.</div>
+      </div>
+    </div>
+    <div class="security-card reveal">
+      <div class="security-icon">🎭</div>
+      <div>
+        <div class="security-title">Role-Based Access Control</div>
+        <div class="security-desc"><code>require_admin()</code> called on every admin page load — not just login. Session role checked fresh on each request. Non-admins redirected silently.</div>
+      </div>
+    </div>
+    <div class="security-card reveal">
+      <div class="security-icon">💰</div>
+      <div>
+        <div class="security-title">Server-Side Price Verification</div>
+        <div class="security-desc">Checkout recalculates discount and total from the database — form field tampering has zero effect. Discount rate is never sent from or trusted from the browser.</div>
+      </div>
+    </div>
+    <div class="security-card reveal">
+      <div class="security-icon">⏱</div>
+      <div>
+        <div class="security-title">Session Security</div>
+        <div class="security-desc">httponly + samesite=Strict cookies. 30-minute inactivity timeout. <code>session_regenerate_id(true)</code> on login. Sessions destroyed completely on logout.</div>
+      </div>
+    </div>
+    <div class="security-card reveal">
+      <div class="security-icon">📋</div>
+      <div>
+        <div class="security-title">Admin Audit Log</div>
+        <div class="security-desc">Every admin action — edit product, approve post, grant admin — written to <code>admin_audit_log</code> with user ID, IP address, and timestamp.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-block reveal" style="margin-top:48px;">
+    <div class="code-header">
+      <span class="code-lang">PHP — includes/auth.php — login_user()</span>
+      <button class="code-copy" onclick="copyCode(this)">Copy</button>
+    </div>
+    <pre><span class="cmt">// 1. Brute-force check</span>
+<span class="kw">if</span> (<span class="var">$user</span>[<span class="str">'locked_until'</span>] && <span class="fn">strtotime</span>(<span class="var">$user</span>[<span class="str">'locked_until'</span>]) > <span class="fn">time</span>()) {
+    <span class="kw">return</span> [<span class="str">'success'</span>=><span class="kw">false</span>, <span class="str">'error'</span>=><span class="str">'Account locked.'</span>];
+}
+<span class="cmt">// 2. Verify password with bcrypt (not MD5, not SHA1)</span>
+<span class="kw">if</span> (!<span class="fn">password_verify</span>(<span class="var">$password</span>, <span class="var">$user</span>[<span class="str">'password_hash'</span>])) {
+    <span class="cmt">// Increment failed_attempts, lock if ≥5</span>
+    <span class="var">$attempts</span> = (<span class="kw">int</span>)<span class="var">$user</span>[<span class="str">'failed_attempts'</span>] + <span class="num">1</span>;
+    <span class="fn">db_query</span>(<span class="str">'UPDATE users SET failed_attempts=?, locked_until=
+        DATE_ADD(NOW(), INTERVAL 15 MINUTE) WHERE id=?'</span>, [<span class="var">$attempts</span>, <span class="var">$user</span>[<span class="str">'id'</span>]]);
+    <span class="kw">return</span> [<span class="str">'success'</span>=><span class="kw">false</span>, <span class="str">'error'</span>=><span class="str">'Invalid credentials.'</span>];
+}
+<span class="cmt">// 3. Success — regenerate session ID to prevent fixation</span>
+<span class="fn">session_regenerate_id</span>(<span class="kw">true</span>);
+<span class="var">$_SESSION</span>[<span class="str">'user_id'</span>] = <span class="var">$user</span>[<span class="str">'id'</span>];
+<span class="var">$_SESSION</span>[<span class="str">'role'</span>]    = <span class="var">$user</span>[<span class="str">'role'</span>];</pre>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- ═══════════════ LOYALTY ═══════════════ -->
+<section id="loyalty">
+  <span class="section-label reveal">Business Logic</span>
+  <h2 class="section-title reveal">Loyalty scheme —<br>server-side only</h2>
+  <p class="section-body reveal">The discount rate is always fetched fresh from the database at checkout. The browser never sends the rate — it can't be manipulated by editing form fields or intercepting requests.</p>
+
+  <div class="loyalty-tiers">
+    <div class="tier-card tier-none reveal">
+      <span class="tier-emoji">🌱</span>
+      <div class="tier-name">No tier</div>
+      <div class="tier-spend">< £25 spent</div>
+      <div class="tier-discount">0%</div>
+    </div>
+    <div class="tier-card tier-bronze reveal">
+      <span class="tier-emoji">🥉</span>
+      <div class="tier-name">Bronze</div>
+      <div class="tier-spend">≥ £25 spent</div>
+      <div class="tier-discount">5% OFF</div>
+    </div>
+    <div class="tier-card tier-silver reveal">
+      <span class="tier-emoji">🥈</span>
+      <div class="tier-name">Silver</div>
+      <div class="tier-spend">≥ £75 spent</div>
+      <div class="tier-discount">10% OFF</div>
+    </div>
+    <div class="tier-card tier-gold reveal">
+      <span class="tier-emoji">🥇</span>
+      <div class="tier-name">Gold</div>
+      <div class="tier-spend">≥ £150 spent</div>
+      <div class="tier-discount big">20% OFF</div>
+    </div>
+  </div>
+
+  <div class="code-block reveal" style="margin-top:40px;">
+    <div class="code-header">
+      <span class="code-lang">PHP — includes/loyalty.php — calculate_discount()</span>
+      <button class="code-copy" onclick="copyCode(this)">Copy</button>
+    </div>
+    <pre><span class="cmt">// Always fetch live from DB — never trust browser input</span>
+<span class="var">$spend</span> = (<span class="kw">float</span>) <span class="fn">db_fetch</span>(
+    <span class="str">'SELECT cumulative_spend FROM users WHERE id = ?'</span>, [<span class="var">$user_id</span>]
+)[<span class="str">'cumulative_spend'</span>];
+
+<span class="kw">if</span>      (<span class="var">$spend</span> >= LOYALTY_GOLD_THRESHOLD)   { <span class="var">$rate</span> = LOYALTY_GOLD_RATE;   }
+<span class="kw">elseif</span>  (<span class="var">$spend</span> >= LOYALTY_SILVER_THRESHOLD) { <span class="var">$rate</span> = LOYALTY_SILVER_RATE; }
+<span class="kw">elseif</span>  (<span class="var">$spend</span> >= LOYALTY_BRONZE_THRESHOLD) { <span class="var">$rate</span> = LOYALTY_BRONZE_RATE; }
+<span class="kw">else</span>                                         { <span class="var">$rate</span> = <span class="num">0</span>; }
+
+<span class="var">$discount</span> = <span class="fn">round</span>(<span class="var">$basket_total</span> * <span class="var">$rate</span>, <span class="num">2</span>);
+<span class="var">$final</span>    = <span class="fn">round</span>(<span class="var">$basket_total</span> - <span class="var">$discount</span>, <span class="num">2</span>);
+<span class="cmt">// $rate is NEVER sent to the browser</span></pre>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- ═══════════════ SETUP ═══════════════ -->
+<section id="setup">
+  <span class="section-label reveal">Getting Started</span>
+  <h2 class="section-title reveal">Running locally<br>in five minutes</h2>
+  <p class="section-body reveal">No Docker, no Node, no Composer. Just XAMPP. The setup script creates every table, inserts seed data, and confirms with green ticks.</p>
+
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Install & start XAMPP</h3>
+        <p>Download from <a href="https://www.apachefriends.org" style="color:var(--bright);">apachefriends.org</a>. Open the Control Panel and click <strong>Start</strong> next to both <strong>Apache</strong> and <strong>MySQL</strong>. Both rows must turn green.</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Clone & place the project</h3>
+        <p>Clone the repo and copy the <code>greenfield</code> folder into your XAMPP <code>htdocs</code> directory. The folder must be named exactly <code>greenfield</code> — all internal links depend on it.</p>
+        <div class="code-block" style="margin-top:14px;">
+          <div class="code-header"><span class="code-lang">bash</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+          <pre>git clone https://github.com/YOUR_USERNAME/greenfield-local-hub.git
+<span class="cmt"># Windows:</span>  copy to C:\xampp\htdocs\greenfield\
+<span class="cmt"># macOS:</span>    copy to /Applications/XAMPP/htdocs/greenfield/
+<span class="cmt"># Linux:</span>    copy to /opt/lampp/htdocs/greenfield/</pre>
+        </div>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Create the database — one click</h3>
+        <p>Visit the setup script. It creates all 11 tables, inserts seed data, and shows green ticks for every step. <strong>Delete setup.php afterwards.</strong></p>
+        <div class="code-block" style="margin-top:14px;">
+          <div class="code-header"><span class="code-lang">URL</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+          <pre>http://localhost/greenfield/setup.php</pre>
+        </div>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Open the site & log in</h3>
+        <p>Visit <code>http://localhost/greenfield/</code> and log in with the default accounts:</p>
+        <div class="code-block" style="margin-top:14px;">
+          <div class="code-header"><span class="code-lang">Default accounts</span></div>
+          <pre><span class="cmt">Admin:</span>  admin@greenfield.local  /  password
+<span class="cmt">User:</span>   jane@example.com        /  password
+<span class="cmt">        (Bronze tier — £62.40 spend — 5% discount active)</span></pre>
+        </div>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <h3>Push to GitHub</h3>
+        <div class="code-block" style="margin-top:14px;">
+          <div class="code-header"><span class="code-lang">bash</span><button class="code-copy" onclick="copyCode(this)">Copy</button></div>
+          <pre>cd greenfield
+git init
+git add .
+git commit -m "Initial commit — Greenfield Local Hub"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/greenfield-local-hub.git
+git push -u origin main</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- ═══════════════ DATABASE SCHEMA ═══════════════ -->
+<section id="schema">
+  <span class="section-label reveal">Database</span>
+  <h2 class="section-title reveal">11 tables,<br>normalised to 3NF</h2>
+  <p class="section-body reveal">No repeating groups, no partial dependencies, no transitive dependencies. Every foreign key has an index. The <code>order_items</code> table stores <code>batch_id</code> at the moment of purchase — the historical trace is permanent.</p>
+
+  <table class="schema-table reveal">
+    <thead>
+      <tr><th>Table</th><th>Purpose</th><th>Key columns</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>users</td><td>All accounts, roles, loyalty tracking, brute-force state</td><td>role, cumulative_spend, loyalty_tier, failed_attempts, locked_until</td></tr>
+      <tr><td>categories</td><td>Product categories (Dairy, Bakery, Fresh Produce…)</td><td>name, slug, icon, sort_order</td></tr>
+      <tr><td>producers</td><td>Local farms and artisan businesses</td><td>name, location, is_active</td></tr>
+      <tr><td>batches</td><td>Stock batches for food safety traceability</td><td>batch_code, producer_id, received_date, expiry_date, quantity_remaining</td></tr>
+      <tr><td>products</td><td>Items for sale, linked to producer + batch</td><td>price, stock_qty, producer_id, batch_id, is_active, is_featured</td></tr>
+      <tr><td>orders</td><td>Customer orders with loyalty discount recorded</td><td>user_id, subtotal, discount_rate, total_price, status, delivery_address</td></tr>
+      <tr><td>order_items</td><td>Line items per order — batch_id frozen at time of purchase</td><td>order_id, product_id, quantity, unit_price, batch_id (immutable)</td></tr>
+      <tr><td>events</td><td>Community events with capacity limits</td><td>event_date, max_capacity, created_by</td></tr>
+      <tr><td>event_bookings</td><td>Bookings — UNIQUE(event_id, user_id) prevents doubles</td><td>event_id, user_id — composite unique key</td></tr>
+      <tr><td>noticeboard_posts</td><td>Community posts held pending until admin approval</td><td>status: pending / approved / rejected</td></tr>
+      <tr><td>admin_audit_log</td><td>Immutable record of every admin action</td><td>user_id, action, details, ip_address, created_at</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>🌿 Greenfield Local Hub</strong>
+      <p>A full-stack PHP/MySQL community co-operative platform built as a T Level Digital Production, Design & Development project targeting Distinction.</p>
+      <div class="tech-badges" style="margin-top:20px;">
+        <span class="tech-badge">PHP 8</span>
+        <span class="tech-badge">MySQL</span>
+        <span class="tech-badge">Apache</span>
+        <span class="tech-badge">Vanilla JS</span>
+        <span class="tech-badge">WCAG 2.1 AA</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h3>Pages</h3>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#structure">File Structure</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#loyalty">Loyalty Scheme</a></li>
+        <li><a href="#setup">Setup Guide</a></li>
+        <li><a href="#schema">Database Schema</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Security</h3>
+      <ul>
+        <li><a href="#security">bcrypt Passwords</a></li>
+        <li><a href="#security">Prepared Statements</a></li>
+        <li><a href="#security">CSRF Tokens</a></li>
+        <li><a href="#security">XSS Prevention</a></li>
+        <li><a href="#security">Brute-force Lockout</a></li>
+        <li><a href="#security">RBAC</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>T Level Criteria</h3>
+      <ul>
+        <li><a href="#">FURPS Requirements</a></li>
+        <li><a href="#">IPO Decomposition</a></li>
+        <li><a href="#">3NF Normalisation</a></li>
+        <li><a href="#">Food Safety Act</a></li>
+        <li><a href="#">Computer Misuse Act</a></li>
+        <li><a href="#">CIA Framework</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Greenfield Local Hub — T Level Digital Production, Design &amp; Development</span>
+    <span style="color:rgba(255,255,255,.3);">No external dependencies · Works offline · XAMPP compatible</span>
+  </div>
+</footer>
+
+<script>
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 0.07 + 's';
+    observer.observe(el);
+  });
+
+  // ── Copy code buttons ──
+  function copyCode(btn) {
+    const pre = btn.closest('.code-block').querySelector('pre');
+    navigator.clipboard.writeText(pre.innerText).then(() => {
+      btn.textContent = '✓ Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+
+  // ── GitHub link updater ──
+  // Replace YOUR_USERNAME in the GitHub link if a username is stored
+  const storedUser = localStorage.getItem('gh_username');
+  if (storedUser) {
+    document.getElementById('github-link').href =
+      `https://github.com/${storedUser}/greenfield-local-hub`;
+  }
+</script>
+</body>
+</html>
